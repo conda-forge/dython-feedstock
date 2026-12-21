@@ -1,5 +1,6 @@
 {% set name = "dython" %}
-{% set version = "0.7.10" %}
+{% set version = "0.7.13" %}
+{% set python_min = "3.11" %}
 
 
 package:
@@ -8,17 +9,12 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 95d2277ae58e20091e237f61a5efef8f1e2bbdd6773b043ff0da9bb676b5e64d
+  sha256: 490353a3d666703054147c6dd7a0958e86af6a34266fbd7661c6f2f3553cb40e
 
 build:
   number: 0
   noarch: python
-  script:
-    - echo $PKG_VERSION > VERSION  # [not win]
-    - cp ${RECIPE_DIR}/DESCRIPTION.md .  # [not win]
-    - echo %PKG_VERSION% > VERSION  # [win]
-    - copy %RECIPE_DIR%\DESCRIPTION.md .  # [win]
-    - {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
@@ -26,15 +22,14 @@ requirements:
     - python {{ python_min }}
     - setuptools
   run:
-    - matplotlib-base >=3.6.0
-    - numpy >=1.23.0
-    - pandas >=1.4.2
-    - psutil >=5.9.1
+    - matplotlib-base >=3.10.6
+    - numpy >=2.2.6
+    - pandas >=2.3.3
+    - psutil >=7.1.0
     - python >={{ python_min }}
-    - scikit-learn >=0.24.2
-    #- scikit-plot >=0.3.7
-    - scipy >=1.7.1
-    - seaborn >=0.12.0
+    - scikit-learn >=1.7.2
+    - scipy >=1.15.3
+    - seaborn >=0.13.2
 
 test:
   imports:
@@ -48,7 +43,7 @@ test:
 about:
   home: http://shakedzy.xyz/dython
   summary: A set of data tools in Python
-  license: BSD-3-Clause
+  license: MIT
   license_file: LICENSE
   doc_url: http://shakedzy.xyz/dython/getting_started/installation/
   dev_url: http://shakedzy.xyz/dython/modules/data_utils/
